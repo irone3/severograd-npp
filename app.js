@@ -28,7 +28,7 @@ const heroTest=new Image();heroTest.onerror=()=>{document.querySelector('.hero-c
   const start=performance.now();
   function frame(now){
    if(reduced.matches||!el.isConnected){el.textContent=original;return}
-   const t=Math.min((now-start)/650,1);
+   const t=Math.min((now-start)/1000,1);
    el.textContent=t===1?original:format.format(Math.round(target*(1-Math.pow(1-t,3))));
    if(t<1)requestAnimationFrame(frame);
   }
@@ -46,7 +46,7 @@ const heroTest=new Image();heroTest.onerror=()=>{document.querySelector('.hero-c
    if(el.classList.contains('stats'))el.querySelectorAll('strong').forEach(count);
    if(el.classList.contains('chartbox')){
     const chart=el.querySelector('.chart');
-    if(chart){chart.querySelectorAll('button').forEach((b,i)=>b.style.setProperty('--sev-delay',Math.min(i*8,320)+'ms'));chart.classList.add('chart-enter');}
+    if(chart){chart.querySelectorAll('button').forEach((b,i)=>b.style.setProperty('--sev-delay',Math.min(i*12,480)+'ms'));chart.classList.add('chart-enter');}
    }
   }
  },{threshold:0.08}):null;
@@ -58,7 +58,7 @@ const heroTest=new Image();heroTest.onerror=()=>{document.querySelector('.hero-c
   if(!page)return;
   page.querySelectorAll('.stats,.sectionhead,.story,.unit,.metrics article,.timeline article,.feature,.split,.chartbox').forEach((el,i)=>{
    if(seen.has(el))return;
-   el.style.setProperty('--sev-delay',Math.min(i%3*65,130)+'ms');
+   el.style.setProperty('--sev-delay',Math.min(i%3*90,180)+'ms');
    observer.observe(el);
   });
  }
