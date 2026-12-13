@@ -1,15 +1,15 @@
 # Severograd — Centrale nucléaire
 
-Portail institutionnel et patrimonial d'un complexe nucléaire fictif, inspiré de l'histoire du nucléaire civil.
+Portail historique d’un univers fictif, créé à titre personnel. La centrale n’existe pas dans le monde réel. Site statique hébergé sur GitHub Pages.
 
-## Site V1
+## Publication des contenus
 
-Le site statique comprend l'accueil, la centrale, les six réacteurs, la chronologie, les statistiques de production, les archives et la ville. Les illustrations sont des reconstitutions.
+- Conserver la mention de fiction visible sur toutes les rubriques ainsi que les mentions légales et de confidentialité.
+- Avant d’importer des PDF, images ou cartes, vérifier les droits et ajouter dans chaque fichier diffusé séparément une mention lisible de fiction et, le cas échéant, de création ou modification par IA. Ne pas publier des documents simulant des pièces officielles authentiques sans cette mention.
+- Distinguer les faits historiques réels des épisodes imaginaires ; ne pas présenter d’affiliation réelle, de faux avis officiels ou d’alertes nucléaires réelles.
+- Conserver les attributions cartographiques. Ne pas intégrer de formulaires, de traceurs ou de services tiers sans réexaminer la confidentialité et les obligations applicables.
+- L’éditeur non professionnel doit vérifier, directement et de manière privée auprès de GitHub, que les éléments d’identification requis par la LCEN ont été communiqués à l’hébergeur. Ne pas publier d’adresse personnelle ou d’autres données privées dans ce dépôt public.
 
-Le dépôt a été initialisé ; les fichiers du site V1 restent à importer à la racine (`index.html`, `style.css`, `app.js`, `data.js`, `assets/`, `documents/`).
+## Technique
 
-## Hébergement
-
-Après l'importation des fichiers, configurer GitHub Pages dans Settings → Pages, branche `main`, dossier `/ (root)`, si les conditions d'accès du dépôt le permettent.
-
-Severograd est un univers fictif. La centrale n'existe pas dans le monde réel.
+`index.html`, `style.css`, `data.js`, `app.js`, `mentions-legales.html`. Les médias et documents sont des fichiers statiques ; le catalogue et les statistiques ne sont pas des données d’exploitation réelles ou en direct.
