@@ -4,26 +4,43 @@
 .fiction-strip{background:#eee5d3;border-bottom:1px solid #d5c6aa;color:#493b2c;font-size:12px;line-height:1.55}.fiction-strip>.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px}.fiction-strip a,.fineprint a{text-decoration:underline;text-underline-offset:2px}.fiction-strip a{font-weight:bold;flex-shrink:0}.archive-disclosure{font-size:13px;color:#62584a;border-left:3px solid var(--gold);padding:8px 12px}.legal-content{max-width:950px}.legal-content h2{font-size:28px;margin-top:30px}.legal-content a{color:var(--wine);text-decoration:underline;text-underline-offset:2px}.fineprint a{color:#f5eee4}.legal-content p{overflow-wrap:anywhere}@media(max-width:580px){.fiction-strip>.wrap{flex-wrap:wrap;gap:2px}.fiction-strip a{font-size:12px}.legal-content h2{font-size:23px}}
 
 
-/* V1.4 — mouvements discrets, sans dépendance externe. */
-@keyframes sev-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes sev-bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* V1.5 — transitions amples et progressives, sans à-coups. */
+:root{--sev-ease:cubic-bezier(.22,.75,.22,1)}
+@keyframes sev-enter{from{opacity:0;transform:translate3d(0,30px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes sev-fade{from{opacity:0}to{opacity:1}}
+@keyframes sev-out{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(0,-12px,0)}}
+@keyframes sev-bar{from{opacity:.5;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
 @media(prefers-reduced-motion:no-preference){
- .page:not([hidden])>.pagebanner>.wrap{animation:sev-enter .60s ease-out both}
- #accueil:not([hidden]) .hero-content{animation:sev-enter .95s cubic-bezier(.2,.7,.25,1) both}
- .reveal-now{animation:sev-enter .72s cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--sev-delay,0ms)}
- .btn,.nav-inner a,.story,.unit,.metrics article,.archive-row,.chart button,.brand svg{transition:background-color .30s ease,color .30s ease,box-shadow .35s ease,transform .35s ease}
- .chart.chart-enter button{transform-origin:bottom;animation:sev-bar 1s cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--sev-delay,0ms)}
- #yearDetail.detail-enter{animation:sev-enter .36s ease-out both}
+ .page.route-enter{animation:sev-fade .65s ease-in-out both}
+ .page:not([hidden])>.pagebanner>.wrap{animation:sev-enter .95s var(--sev-ease) both}
+ #accueil:not([hidden]) .hero-content> *{animation:sev-enter 1.15s var(--sev-ease) both}
+ #accueil:not([hidden]) .hero-content>h1{animation-delay:120ms}
+ #accueil:not([hidden]) .hero-content>p{animation-delay:240ms}
+ #accueil:not([hidden]) .hero-content>.actions{animation-delay:360ms}
+ .reveal-now{animation:sev-enter 1s var(--sev-ease) both;animation-delay:var(--sev-delay,0ms)}
+ .btn,.nav-inner a,.story,.unit,.metrics article,.archive-row,.chart button,.brand svg{transition:background-color .38s ease,color .38s ease,box-shadow .45s var(--sev-ease),transform .55s var(--sev-ease)}
+ .chart.chart-enter button{transform-origin:bottom;animation:sev-bar 1.3s var(--sev-ease) both;animation-delay:var(--sev-delay,0ms)}
+ #yearDetail.detail-enter{animation:sev-fade .5s ease-in-out both}
+ .stats strong{font-variant-numeric:tabular-nums}
  .nav-inner a{position:relative}
- .nav-inner a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:#d3b57d;transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
+ .nav-inner a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:#d3b57d;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--sev-ease)}
  .nav-inner a.active::after,.nav-inner a:focus-visible::after{transform:scaleX(1)}
  @media(hover:hover) and (pointer:fine){
-  .story:hover,.unit:hover,.metrics article:hover{transform:translateY(-3px);box-shadow:0 7px 18px #49191d16}
-  .btn[href]:hover{transform:translateY(-2px);box-shadow:0 4px 12px #29292924;text-decoration:none}
+  .story:hover,.unit:hover,.metrics article:hover{transform:translate3d(0,-8px,0);box-shadow:0 12px 25px #49191d19}
+  .btn[href]:hover{background-color:#ad8848;color:#292929;box-shadow:0 5px 16px #29292924;text-decoration:none}
+  .btn[href]:active{transform:scale(.98)}
   .nav-inner a:hover{background:#49191d}.nav-inner a:hover::after{transform:scaleX(1)}
   .chart button:hover{background:#70282b}.archive-row:hover{background:#faf6ed}
-  .brand:hover svg{transform:rotate(12deg)}
+ }
+ @supports (view-transition-name:severograd-content){
+  main{view-transition-name:severograd-content}
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-group(severograd-content){animation-duration:.65s;animation-timing-function:var(--sev-ease)}
+  ::view-transition-old(severograd-content){animation:sev-out .32s ease-in both;mix-blend-mode:normal}
+  ::view-transition-new(severograd-content){animation:sev-enter .7s var(--sev-ease) both;mix-blend-mode:normal}
+  html.sev-switching .page:not([hidden])>.pagebanner>.wrap,
+  html.sev-switching #accueil:not([hidden]) .hero-content>*{animation:none}
  }
 }
 :focus-visible{outline:2px solid #ad8848;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.page *,.brand svg,.nav-inner a{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.page,.page *,.brand svg,.nav-inner a,.nav-inner a::after{animation:none!important;transition:none!important}}
