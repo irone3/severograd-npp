@@ -1,0 +1,31 @@
+ARCHIVES HISTORIQUES DE SEVEROGRAD — ÉDITION 02
+16 décembre 2026
+
+143 pièces : notices historiques et plans de décor Minecraft.
+
+1. Extraire entièrement le ZIP.
+2. Ouvrir Catalogue.html dans un navigateur. La recherche fonctionne hors connexion.
+3. Le registre CSV est importable dans un tableur ; le registre JSON est destiné à une future application.
+4. Les dossiers thématiques contiennent les documents individuels. Le recueil PDF de l’édition 01 rassemble les pièces historiques originales.
+
+Le volume de quatre millions de pièces est un chiffre du lore, pas le volume effectivement créé. Les documents sont des reconstitutions narratives françaises, pas des archives authentiques. Les événements réels cités servent de contexte, et les visites attribuées à des personnes réelles sont fictives. Les documents ne contiennent ni signatures authentiques ni procédures techniques. Les dates non fixées restent partielles. Les cérémonies postérieures au 10 décembre 2026 sont des projets.
+
+FONDS
+FON : Fondation et études — 5 pièces
+CON : Construction et variantes — 8 pièces
+REA : Historique des réacteurs — 24 pièces
+DIR : Direction et administration — 8 pièces
+EXP : Production et bilans — 1 pièces
+TCH : Mémoire de Tchernobyl — 5 pièces
+DIA : Dossier Anatoli Diatlov — 9 pièces
+FRA : Échanges internationaux — 15 pièces
+SIL : La Nuit du silence — 9 pièces
+MOD : Modernisation — 8 pièces
+SCI : Recherche et fusion — 4 pièces
+VIL : Histoire de la ville — 12 pièces
+PER : Personnel et vie professionnelle — 3 pièces
+PAT : Patrimoine et traditions — 24 pièces
+FUT : Projets et variantes abandonnés — 1 pièces
+CST : Complexe scientifique abandonné — 7 pièces
+
+Édition numérique : les notices historiques ont été remises en page à partir du texte intégral du registre. Le cahier de construction et le document comportant du texte cyrillique sont conservés au format original.

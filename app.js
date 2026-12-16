@@ -23,12 +23,46 @@ const fmt=(n,d=2)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d});
 const year=document.querySelector('#year'),chart=document.querySelector('#chart');document.querySelector('#cumulated').textContent=fmt(production.reduce((s,r)=>s+r.total,0))+' TWh';
 for(const r of production){let o=document.createElement('option');o.value=r.year;o.textContent=r.year;year.append(o);let b=document.createElement('button');b.style.height=Math.max(.5,r.total/70.08*100)+'%';b.title=r.year+' : '+fmt(r.total)+' TWh';b.setAttribute('aria-label',b.title);b.dataset.year=r.year;if(r.year===2023)b.classList.add('record');b.addEventListener('click',()=>{year.value=r.year;showYear()});chart.append(b)}
 function showYear(){const r=production.find(r=>r.year===+year.value);if(!r)return;chart.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',+b.dataset.year===r.year));document.querySelector('#yearDetail').innerHTML='<h3 style="margin-top:18px">'+r.year+' · '+fmt(r.total,3)+' TWh</h3><div class="year-units">'+r.units.map((v,i)=>'<div>R'+(i+1)+'<b>'+fmt(v,3)+' TWh</b></div>').join('')+'</div>'}year.value='2023';year.addEventListener('change',showYear);showYear();
-let archiveRecords=typeof archives!=='undefined'?archives:[];const search=document.querySelector('#search'),theme=document.querySelector('#theme');document.querySelector('#archiveCount').textContent=archiveRecords.length;const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();for(const t of [...new Set(archiveRecords.map(a=>a.theme))].sort((a,b)=>a.localeCompare(b,'fr'))){let o=document.createElement('option');o.value=t;o.textContent=t;theme.append(o)}
-function showArchives(){let q=normalize(search.value.trim());let rows=archiveRecords.filter(a=>(!theme.value||theme.value===a.theme)&&normalize([a.titre,a.ref,a.date,a.theme,a.texte].join(' ')).includes(q)).sort((a,b)=>a.date.localeCompare(b.date));document.querySelector('#resultsCount').textContent=rows.length+' document(s) trouvé(s)';let list=document.querySelector('#archiveList');list.replaceChildren();for(const a of rows){let row=document.createElement('article');row.className='archive-row';let meta=document.createElement('div');meta.textContent=a.date;let ref=document.createElement('small');ref.textContent=a.ref;meta.append(ref);let desc=document.createElement('div');let title=document.createElement('strong');title.textContent=a.titre;let sub=document.createElement('small');sub.textContent=a.theme+' · '+a.type;desc.append(title,sub);let link=document.createElement('a');link.textContent='Consulter le PDF de fiction ↗';link.href='documents/Archives_Severograd/'+a.fichier;link.target='_blank';link.rel='noopener noreferrer';if(!window.archiveFilesReady){link.textContent='PDF non disponible';link.removeAttribute('href');link.className='asset-pending'}row.append(meta,desc,link);if(a.texte){const details=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent='Lire la notice';p.textContent=a.texte;details.append(summary,p);row.append(details)}list.append(row)}}search.addEventListener('input',showArchives);theme.addEventListener('change',showArchives);showArchives();
+let archiveRecords=typeof archives!=='undefined'?archives:[];
+const search=document.querySelector('#search'),theme=document.querySelector('#theme'),sort=document.querySelector('#archiveSort');
+const count=document.querySelector('#archiveCount'),list=document.querySelector('#archiveList'),prev=document.querySelector('#archivePrev'),next=document.querySelector('#archiveNext'),pageLabel=document.querySelector('#archivePage');
+const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let archivePage=1;const pageSize=20;
+function setThemes(){
+ const previous=theme.value;theme.replaceChildren(new Option('Tous les fonds',''));
+ for(const t of [...new Set(archiveRecords.map(a=>a.theme))].sort((a,b)=>a.localeCompare(b,'fr'))) theme.add(new Option(t,t));
+ theme.value=[...theme.options].some(o=>o.value===previous)?previous:'';
+ count.textContent=archiveRecords.length;
+}
+function showArchives(){
+ const terms=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+ let rows=archiveRecords.filter(a=>(!theme.value||theme.value===a.theme)&&terms.every(q=>normalize([a.titre,a.ref,a.date,a.theme,a.type,a.service,a.texte].join(' ')).includes(q)));
+ rows.sort((a,b)=>sort.value==='title'?a.titre.localeCompare(b.titre,'fr'):sort.value==='new'?b.date.localeCompare(a.date)||b.ref.localeCompare(a.ref):a.date.localeCompare(b.date)||a.ref.localeCompare(b.ref));
+ const maxPage=Math.max(1,Math.ceil(rows.length/pageSize));archivePage=Math.min(Math.max(archivePage,1),maxPage);
+ const start=(archivePage-1)*pageSize, end=Math.min(start+pageSize,rows.length);
+ document.querySelector('#resultsCount').textContent=rows.length+' pièce(s) trouvée(s)'+(rows.length?' · '+(start+1)+'–'+end:'');
+ list.replaceChildren();prev.disabled=archivePage===1;next.disabled=archivePage===maxPage;pageLabel.textContent='Page '+archivePage+' / '+maxPage;
+ if(!rows.length){let empty=document.createElement('p');empty.className='archive-empty';empty.textContent='Aucun document ne correspond à cette recherche.';list.append(empty);return;}
+ for(const a of rows.slice(start,end)){
+   const row=document.createElement('article');row.className='archive-row';
+   const meta=document.createElement('div');meta.textContent=a.date;const ref=document.createElement('small');ref.textContent=a.ref;meta.append(ref);
+   const desc=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');title.textContent=a.titre;sub.textContent=a.theme+' · '+a.type;desc.append(title,sub);
+   const link=document.createElement('a');link.textContent='Consulter le PDF ↗';link.href='documents/Archives_Severograd/'+a.fichier.split('/').map(encodeURIComponent).join('/');link.target='_blank';link.rel='noopener noreferrer';
+   row.append(meta,desc,link);
+   if(a.texte){const details=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p');summary.textContent='Lire la notice';p.textContent=a.texte;details.append(summary,p);row.append(details);}
+   list.append(row);
+ }
+}
+function filterArchives(){archivePage=1;showArchives();}
+function scrollCatalog(){document.querySelector('#archiveCatalog').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+search.addEventListener('input',filterArchives);theme.addEventListener('change',filterArchives);sort.addEventListener('change',filterArchives);
+document.querySelector('#archiveReset').addEventListener('click',()=>{search.value='';theme.value='';sort.value='old';filterArchives();});
+prev.addEventListener('click',()=>{archivePage--;showArchives();scrollCatalog();});next.addEventListener('click',()=>{archivePage++;showArchives();scrollCatalog();});
+document.querySelectorAll('[data-archive-theme]').forEach(button=>button.addEventListener('click',()=>{theme.value=button.dataset.archiveTheme;search.value='';filterArchives();scrollCatalog();}));
+setThemes();showArchives();
+(async()=>{try{const r=await fetch('documents/Archives_Severograd/Registre_archives.json');if(r.ok){const full=await r.json();if(Array.isArray(full)&&full.length){archiveRecords=full;setThemes();showArchives();}}}catch{}})();
 function fallback(img){if(img.dataset.fallback)return;img.dataset.fallback='1';const box=document.createElement('div');box.className='missing-photo';box.textContent=img.alt+' — illustration non disponible';if(img.parentElement.tagName==='A'){img.parentElement.removeAttribute('href')}img.replaceWith(box)}
 document.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>fallback(img));if(img.complete&&!img.naturalWidth)fallback(img)});
-(async()=>{try{const r=await fetch('documents/Archives_Severograd/Registre_archives.json');if(r.ok){const full=await r.json();if(Array.isArray(full)&&full.length){archiveRecords=full;window.archiveFilesReady=true;document.querySelector('#archiveCount').textContent=full.length;const previous=theme.value;theme.replaceChildren(new Option('Tous les fonds',''));for(const t of [...new Set(full.map(a=>a.theme))].sort((a,b)=>a.localeCompare(b,'fr')))theme.add(new Option(t,t));theme.value=previous;}}}catch{}let ready=false;try{const r=await fetch('documents/documentaire.pdf',{method:'HEAD'});ready=r.ok&&((r.headers.get('content-type')||'').includes('pdf'))}catch{}window.assetsReady=ready;showArchives();if(!window.archiveFilesReady){document.querySelector('#archives .notice').textContent='Catalogue de documents de fiction. Le fonds documentaire rassemble quatre millions de pièces. Le catalogue numérique recense '+archiveRecords.length+' références. La consultation des PDF n’est pas encore disponible.';}if(!ready){document.querySelectorAll('a[href^="documents/"][href$=".pdf"]').forEach(a=>{a.removeAttribute('href');a.classList.add('asset-pending');a.title='PDF non disponible'});}})();
-
 const heroTest=new Image();heroTest.onerror=()=>{document.querySelector('.hero-credit').textContent='Vue générale · Illustration non disponible'};heroTest.src='assets/hero.webp';
 
 // V1.4 — animation à l'apparition, contenu toujours visible sans JS.
